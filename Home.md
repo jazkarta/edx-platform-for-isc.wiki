@@ -34,15 +34,13 @@ Switch to our isc fork of edx-platform's `named-release/birch` branch
 (you may have to `sudo umount edx-platform` first)
 
     git clone --single-branch -b named-release/birch https://github.com/jazkarta/edx-platform-for-isc edx-platform
-    sudo chown -R edxapp edx-platform
-    sudo chgrp -R edxapp edx-platform
+    sudo chown -R edxapp:edxapp edx-platform
 
 Clone the ISC theme
 
     cd ../themes
     git clone --single-branch -b birch https://github.com/ISCLC/edx-theme isc
-    sudo chown -R edxapp isc
-    sudo chgrp -R edxapp isc
+    sudo chown -R edxapp:edxapp isc
     sudo su edxapp    
 
 Manually update the cms and lms env files to use our theme. Change these lines in `/edx/app/edxapp/lms.env.json` and `/edx/app/edxapp/cms.env.json`:
