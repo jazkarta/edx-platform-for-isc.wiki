@@ -8,3 +8,9 @@ $ python -m stubs.start youtube 8031
 ```
 (just to run the tests, you don't have to do the port-forwarding as indicated in `common/djangoapps/terrain/stubs/youtube.py`
 
+# Failures
+## `lms.djangoapps.courseware.tests.test_submitting_problems.ProblemWithUploadedFilesTest.test_three_files`
+Relies on envs/test.py settings file setting of XQUEUE_INTERFACE, which points to an url of `http://sandbox-xqueue.edx.org`.  I get a 404 browsing to it and unknown host `ping`ing it.
+
+
+
