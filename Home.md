@@ -8,6 +8,7 @@ So for now (June 12, 2015), we are using the official Birch edx release for the 
 As of July 13, 2015 ISC configuration is going to become a directory under Appsembler's configs repo. For the moment, use these two files to get the Ansible configuration extra vars and custom Python requirements:
 
 `server-vars.yml` - https://gist.github.com/bryanlandia/46bbfb3c60f0fefbacac
+
 `custom_requirements.txt` - https://gist.github.com/bryanlandia/cfa63fe6a2c3ef67e795
 
 Make sure you have the VBGuest plugin
@@ -53,7 +54,17 @@ Update the edx-platform repo from the server-vars file
 
     sudo /edx/bin/update edx-platform isc-birch-patches
 
-This should download the theme and create the `lms.env.json`, `lms.auth.json`, `cms.env.json`, and `cms.auth.json` files you need.
+This should download the theme and create the `lms.env.json`, `lms.auth.json`, `cms.env.json`, and `cms.auth.json` files you need.  However, as far as I can tell, the EDXAPP_ADDL_INSTALLED_APPS variable
+in server-vars.yml does nothing.  Can't find a default in the defaults.yml file for the edxapp role nor 
+does a search through the configuration repo for that term yield any results. So...
+
+Manually add to `/edx/app/edxapp/lms.env.json` and `/edx/app/edxapp/cms.env.json` files:
+
+    "ADDL_INSTALLED_APPS": ["mentoring",
+                            "edx_sga",
+                            "edx_microsite_manager",
+                            "launchcontainer", 
+                            "flash"],
 
 Start a server
 
