@@ -1,4 +1,4 @@
-Welcome to the edx-platform-for-isc wiki!
+This may not be totally accurate any more... Appsembler is maintaining an updated version in their HelpScout docs.  Message @bryanlandia if you need more info. (Sep 22, 2015)
 
 # Setting up an ISC testing environment for Birch-based system
 bryanlandia ran into too many issues getting the ISC.git configuration to work, so we aren't presently using all of the custom Vagrantfile/ansible configuration at https://github.com/ISCLC/ISC/ (master). We've created a branch 'birch' at https://github.com/ISCLC/ISC/ but right now are just using it to version any configuration (server-vars.yml) changes.  bryanlandia needs to do some more investigation into using the ansible/ directory from ISC.git(birch branch) and seeing which customizations in https://github.com/ISCLC/ISC/blob/birch/Vagrantfile can be kept/should be changed.
